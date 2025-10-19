@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charlie</title>
+    <style>
+        /* Full-page teal background and center layout */
+        :root { --teal: teal; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            min-height: 100%;
+            background: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        /* Image wrapper so we can overlay the centered link */
+        .img-wrapper {
+            position: relative;
+            display: inline-block;
+            max-width: 90vw;
+        }
+
+        .img-wrapper img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        /* Overlay container centered on the image */
+        .img-overlay {
+            position: absolute;
+            inset: 0; /* shorthand for top/right/bottom/left: 0 */
+            display: flex;
+            align-items: flex-end; /* place children at the bottom of the image */
+            justify-content: center;
+            padding-bottom: 6%; /* move the text up a bit from the absolute bottom */
+            pointer-events: none; /* allow clicks to pass through except the link */
+            z-index: 5; /* keep overlay visually below hotspot */
+        }
+
+        .img-overlay a {
+            pointer-events: auto; /* the link should be clickable */
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            ;
+        }
+
+        /* Nose hotspot: a circular clickable area positioned over the dog's nose.
+           Uses percentage positioning so it scales with the image. Tweak left/top and
+           width/height percentages if the hotspot is off. */
+        .nose-hotspot {
+            position: absolute;
+            /* These values are initial estimates — adjust if the nose position differs. */
+            left: 40%;
+            top: 60%;
+            width: 8%;
+            height: 8%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            display: block; /* ensure width/height apply */
+            z-index: 20; /* keep the hotspot on top of the image and overlay */
+            cursor: pointer;
+                /* Make the hotspot highly visible for testing — change back to transparent
+                    (e.g. rgba(0,0,0,0)) after placement is confirmed. */
+                background: rgba(243, 247, 243, 0.096);
+                border: 2px solid rgba(255, 255, 255, 0.089);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            pointer-events: auto; /* ensure the hotspot is clickable */
+            outline: none;
+        }
+
+        /* Optional visible indicator on hover for easier testing */
+        .nose-hotspot:focus,
+        .nose-hotspot:hover {
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.04) inset;
+        }
+
+        /* Make the link responsive on very small screens */
+        @media (max-width: 420px) {
+            .img-overlay a { padding: 8px 12px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="img-wrapper" role="main">
+        <!--
+            Assumption: the image file is named `charlieimg.png` and is in the same folder as this HTML file.
+            If it's located elsewhere, update the `src` attribute accordingly.
+        -->
+    <img src="img/charlieimg.png" alt="Charlie the dog">
+
+        <!-- Nose hotspot: clicking this circular area will open theknot URL -->
+        <a class="nose-hotspot" href="https://theknot.com/joannelovepatrick" target="_blank" rel="noopener noreferrer" aria-label="Go to Joanne and Patrick's wedding page"></a>
+
+        <!-- Overlay link centered on the image. Uses https:// prefix so it opens correctly. -->
+        <div class="img-overlay" aria-hidden="false">
+            <h2 style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Let Charlie take you to our special place! <br> Go ahead and rub his belly!</h2>
+        </div>
+    </main>
+</body>
+</html>

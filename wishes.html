@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave your wishes here</title>
+    <style>
+        :root { --bg: #f7f7f8; --accent: teal; }
+        html, body { height: 100%; }
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin: 0; padding: 24px; display: flex; justify-content: center; align-items: center; background: #000; }
+
+        /* Background image + subtle dark overlay for readability */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url('img/pj.JPG');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            filter: saturate(0.95) contrast(0.92);
+            z-index: -2;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.38);
+            z-index: -1;
+        }
+
+    /* translucent container so wallpaper shows through */
+    .container { max-width: 720px; width: 100%; background: rgba(255,255,255,0.28); padding: 20px; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+        h1 { margin: 0 0 12px; color: #222; font-size: 24px; }
+        /* remove large form padding so it fits on phones */
+        form { display: grid; gap: 12px; padding: 0; }
+        label { font-weight: 600; font-size: 14px; }
+    input[type="text"], textarea { width: 90%; padding: 12px 14px; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; font-size: 16px; background: rgba(255,255,255,0.6); }
+        textarea { min-height: 120px; resize: vertical; }
+        .row { display:flex; gap: 12px; }
+    .btn { background: rgba(0,128,128,0.95); color: #fff; border: none; padding: 12px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 15px; }
+        .btn:disabled { opacity: 0.6; cursor: default; }
+        .wishes { margin-top: 20px; }
+        .wish { border-top: 1px dashed #eee; padding: 12px 0; }
+        .wish .meta { color: #666; font-size: 13px; margin-bottom: 6px; }
+        .empty { color: #888; text-align: center; padding: 18px 0; }
+
+        /* Responsive adjustments for small screens */
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .container { padding: 16px; border-radius: 8px; margin: 0; }
+            h1 { font-size: 20px; }
+            input[type="text"], textarea { font-size: 16px; padding: 12px; }
+            .row { flex-direction: column; }
+            .row .btn { width: 100%; }
+            .wishes { margin-top: 12px; }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container" role="main">
+        <h1>Leave a wish for the newly wed</h1>
+
+        <form id="wishForm" action="https://formspree.io/f/xnngrqkd" method="post">
+            <div>
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" placeholder="Type your name here" required>
+            </div>
+
+            <div>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Write your wishes..." required></textarea>
+            </div>
+
+            <div class="row">
+                <button class="btn" type="submit">Submit wish</button>
+                <button class="btn" type="button" id="clearBtn" style="background:#888">Clear all</button>
+            </div>
+        </form>
+    </div>
+
+    
+</body>
+</html>
